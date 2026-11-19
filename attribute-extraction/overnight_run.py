@@ -156,6 +156,15 @@ PILOT_MONTH = "2025-10"
 WINDOW_TOKENS = "3000"
 CALL_TIMEOUT = "900"
 
+# The main `windows`/`pilot` pass is PINNED to the six attributes it was run
+# with over the first 5,548 windows. It used to pass no --attrs and inherit
+# extract_hansard's "scores" set (attributes.EXTRACTED_IN_WINDOWS) — which grew
+# to eight when Acuity and Calibration were registered. A resume would then have
+# bundled both into the main prompt: a different instrument for the new windows
+# (yield falls as the system prompt grows) and duplicate Acuity/Calibration rows
+# beside their own files. Caught 2026-11-19 before extending the term.
+MAIN_ATTRS = "civility,divination,focus,rigor,specificity,veracity"
+
 # Two settings the 2026-08-07 experiments decided:
 #
 #   MODEL   — `compare_models.py` treated Opus 5 as ground truth and neither
@@ -210,7 +219,7 @@ def _plan_size(stage: str, model: str, backend: str) -> int:
 
     pilot_scope = stage in ("pilot", "positions")
     attrs = {"positions": "positions", "acuity": "acuity",
-         "calibration": "calibration"}.get(stage, "scores")
+         "calibration": "calibration"}.get(stage, MAIN_ATTRS)
     cmd = [PY, "extract_hansard.py", "--dry_run",
            "--attrs", attrs,
            "--since", f"{PILOT_MONTH}-01" if pilot_scope else SINCE,
@@ -329,7 +338,7 @@ def _pass(stage: str, timeout_s: float, model: str, backend: str) -> int:
                "--timeout", CALL_TIMEOUT,
                "--backend", backend, "--model", model, "--out", POSITIONS]
     else:
-        cmd = [PY, "extract_hansard.py",
+        cmd = [PY, "extract_hansard.py", "--attrs", MAIN_ATTRS,
                "--since", f"{PILOT_MONTH}-01" if stage == "pilot" else SINCE,
                "--until", PILOT_MONTH if stage == "pilot" else "",
                "--window_tokens", WINDOW_TOKENS, "--workers", WORKERS,
