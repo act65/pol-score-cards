@@ -63,7 +63,7 @@ Type=simple
 WorkingDirectory=/home/act65/Documents/repos/pol-score-cards/attribute-extraction
 Environment=PYTHONUNBUFFERED=1
 Environment=PATH=/home/act65/.local/bin:/home/act65/miniconda3/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/home/act65/miniconda3/bin/python tonight.py burst --until "2026-10-26 09:00" --stages calibration
+ExecStart=/bin/sh -c '/home/act65/miniconda3/bin/python tonight.py burst --until "2026-12-05 09:00" --stages acuity; exec /home/act65/miniconda3/bin/python tonight.py burst --until "2026-12-05 09:00" --stages calibration,windows'
 Restart=on-failure
 RestartSec=300
 # Exit 1 means this invocation is malformed -- a deadline already in the past
@@ -73,6 +73,14 @@ RestartSec=300
 # EX_FAIL (70, burst ended early with work left -- see tonight.burst) or as a
 # signal (OOM, SIGKILL), and both still restart.
 RestartPreventExitStatus=1
+# 2026-12-04: starting this run on a machine already out of RAM (browser,
+# other Claude sessions, swap full) tipped the kernel OOM killer onto Brave and
+# took the whole desktop session down. This job is the one that can lose a
+# process for free (resume is by window id), so make it the OOM victim, and cap
+# it so it never grows into the desktop's memory in the first place.
+OOMScoreAdjust=900
+MemoryHigh=1536M
+MemoryMax=2G
 StandardOutput=append:/home/act65/Documents/repos/pol-score-cards/attribute-extraction/nightly.log
 StandardError=append:/home/act65/Documents/repos/pol-score-cards/attribute-extraction/nightly.log
 
@@ -119,3 +127,21 @@ WantedBy=default.target
 # unscored -- i.e. the LAST ~15 months of the term. Do not compute per-MP
 # aggregates from the partial file: coverage is complete for every MP up to
 # Aug 2025 and absent after it, which is a period bias, not a sample.
+
+# --- 2026-11-20 20:30: extending the term to the end of the 54th Parliament ---
+# Corpus now runs to the House's last sitting day (2026-09-23) plus 7 earlier
+# marathon days that had failed to scrape: 1,569 new windows in each of the
+# three passes (main six attrs, acuity, calibration), ~$1,800 list / ~2 days.
+# The user asked for ONE overnight run to 09:00, then a re-evaluation -- the
+# deadline is the stop, not a guess. The main pass is pinned to its original
+# six attributes (overnight_run.MAIN_ATTRS, commit 74c03aa).
+# --- 2026-11-27 22:55: night 2 of the term extension, to 09:00 ---------------
+# Night 1 (to 2026-11-21 09:00): 1,252 calls, $584, no faults. Main 257/1,569,
+# acuity 743, calibration 420. ~12% of the week's subscription left, shared
+# with another agent, so ACUITY LEADS the rotation: cheapest per window and
+# nearest done (826 left), so a quota stop still leaves one pass complete.
+# Rotation slices are a fixed 1h, so 'first in the rotation' is not priority:
+# acuity alone runs to completion, THEN calibration+windows rotate to 09:00.
+# --- 2026-12-04 23:15: night 3, to 09:00, spend the rest of the week --------
+# Night 2 hit the subscription cap mid-acuity: 704 of 826 done, 122 left;
+# calibration and windows never started. Same chain tonight.
