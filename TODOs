@@ -361,3 +361,42 @@ needs a new extraction run.
 4. News scope: **RNZ + Newsroom + The Spinoff** only (no Herald/Stuff; Scoop later).
 
 Next concrete step in A: run scripts/backfill.py on a VM, then publish_corpus.py.
+
+================================================================================
+## v4 — the next term (planned 2026-12-10)
+================================================================================
+Evaluation and the paper moved to the sibling repo ../nz-hansard-measures
+(TODO.md there). This list is the pipeline and product side. Ideas and costs
+are in attribute-extraction/V4_IDEAS.md (Fable review, 2026-12-10).
+
+- [ ] PROMPTS v2.0 — the main todo. A redesign and review of every prompt
+      before the 55th Parliament is scored, then FROZEN for the whole term.
+      v3 was developed while it extracted, so hansard_scores_v3.jsonl holds two
+      prompt versions (focus/veracity changed 2026-09-27, commit 1a75afe;
+      measured +24–47% yield and up to ±4 pts in level). Requirements:
+      `prompt_sha` on every row; extract_hansard refuses to resume across a
+      prompt change (as it already does across window sizes); MP-level gates
+      plus a "explained by the other six" gate (R² < 0.5); narrow Rigor.
+- [ ] SEGMENTER FIX — hansard_prep._TAG_RE misses `NAME (Party) (17:30) :`,
+      so 16.7% of member speech is dropped (SEGMENTATION_COVERAGE.md; the
+      median MP loses 14%, the worst about 55%). Must land before any re-run.
+      The proposed interim patch for v3 (1,520 recovered windows plus a re-run of
+      1,569 windows on the 2026-09-24 prompts, about $1,950) is awaiting a
+      decision.
+- [~] MANIFESTOS 2026 — capture every party's 2026 commitments and the new
+      government's agreement before the sites are rewritten (a subagent started
+      2026-12-10). Then build the promise ledger, piloted by resolving the 54th
+      Parliament's two coalition agreements.
+- [ ] SAMPLING — random window order with per-MP sequential stopping, which
+      removes date-order period bias and saves about a third of the cost.
+- [ ] CHEAP PILOTS (V4_IDEAS §e, item 5), in order: Originality (n-gram reuse
+      of the party line, no LLM); the Divination × Calibration join (are
+      confident forecasts right more often?); Sourcing by regex over
+      Calibration's rows; Trade-offs. Re-resolve the 667 `not_yet_due`
+      predictions in mid-2027.
+- [ ] MAYBE (V4_IDEAS item 4): party and Cabinet cards — Forthrightness for
+      ministers once the Q/A pairing is fixed; Veracity at party level from a
+      party-stratified sample.
+- [ ] FIX THE VERACITY COST FIGURE: it was "$3.72/verdict" but that is per
+      CALL; it is about $1.24/verdict (3 claims per call). Wrong in ATTRIBUTES.md,
+      attributes.py and site/notes/veracity-what-657-checks-found.md.
