@@ -2,7 +2,7 @@
   "totals": {
     "politicians": 132,
     "attributes": 6,
-    "statements": 109743,
+    "statements": 147760,
     "windows_scored": 5548,
     "date_range": [
       "2023-12-05",
@@ -14,13 +14,13 @@
       "source": "Hansard \u2014 parliamentary debates",
       "desc": "The official verbatim record of debate in the House. Adversarial, on-the-record, and covering every MP \u2014 the backbone of the dataset.",
       "url": "https://www.parliament.nz/en/pb/hansard-debates/rhr/",
-      "statements": 109743,
+      "statements": 147760,
       "share": 100.0
     }
   ],
   "party_urls": {
-    "National": "https://www.national.org.nz/news",
     "Labour": "https://www.labour.org.nz/news",
+    "National": "https://www.national.org.nz/news",
     "Green": "https://www.greens.org.nz/news",
     "ACT": "https://www.act.org.nz/news",
     "NZ First": "https://www.nzfirst.nz/news",
@@ -28,943 +28,950 @@
   },
   "per_party": [
     {
-      "party": "National",
-      "mps": 47,
-      "statements": 38814,
-      "share": 35.4,
-      "mean_score": 53
-    },
-    {
       "party": "Labour",
       "mps": 39,
-      "statements": 35834,
-      "share": 32.7,
-      "mean_score": 61
+      "statements": 50372,
+      "share": 34.1,
+      "mean_score": 62
+    },
+    {
+      "party": "National",
+      "mps": 47,
+      "statements": 50185,
+      "share": 34.0,
+      "mean_score": 53
     },
     {
       "party": "Green",
       "mps": 18,
-      "statements": 14336,
-      "share": 13.1,
-      "mean_score": 59
+      "statements": 20234,
+      "share": 13.7,
+      "mean_score": 60
     },
     {
       "party": "ACT",
       "mps": 11,
-      "statements": 9328,
-      "share": 8.5,
-      "mean_score": 55
+      "statements": 13006,
+      "share": 8.8,
+      "mean_score": 56
     },
     {
       "party": "NZ First",
       "mps": 9,
-      "statements": 7575,
-      "share": 6.9,
+      "statements": 9191,
+      "share": 6.2,
       "mean_score": 51
     },
     {
       "party": "Te P\u0101ti M\u0101ori",
       "mps": 7,
-      "statements": 3790,
-      "share": 3.5,
+      "statements": 4706,
+      "share": 3.2,
       "mean_score": 53
     },
     {
       "party": "Independent",
       "mps": 1,
       "statements": 66,
-      "share": 0.1,
+      "share": 0.0,
       "mean_score": null
     }
   ],
   "per_politician": [
     {
+      "id": "chris-bishop",
+      "name": "Chris Bishop",
+      "party": "National",
+      "statements": 4603,
+      "n_attrs": 6
+    },
+    {
       "id": "nicola-willis",
       "name": "Nicola Willis",
       "party": "National",
-      "statements": 3136,
+      "statements": 3997,
       "n_attrs": 6
     },
     {
       "id": "duncan-webb",
       "name": "Duncan Webb",
       "party": "Labour",
-      "statements": 2987,
-      "n_attrs": 6
-    },
-    {
-      "id": "chris-bishop",
-      "name": "Chris Bishop",
-      "party": "National",
-      "statements": 2978,
+      "statements": 3829,
       "n_attrs": 6
     },
     {
       "id": "luxon",
       "name": "Christopher Luxon",
       "party": "National",
-      "statements": 2780,
-      "n_attrs": 6
-    },
-    {
-      "id": "seymour",
-      "name": "David Seymour",
-      "party": "ACT",
-      "statements": 2379,
-      "n_attrs": 6
-    },
-    {
-      "id": "simeon-brown",
-      "name": "Simeon Brown",
-      "party": "National",
-      "statements": 2251,
+      "statements": 3644,
       "n_attrs": 6
     },
     {
       "id": "lawrence-xu-nan",
       "name": "Lawrence Xu-Nan",
       "party": "Green",
-      "statements": 2141,
+      "statements": 3098,
       "n_attrs": 6
     },
     {
-      "id": "ginny-andersen",
-      "name": "Ginny Andersen",
-      "party": "Labour",
-      "statements": 2051,
-      "n_attrs": 6
-    },
-    {
-      "id": "arena-williams",
-      "name": "Arena Williams",
-      "party": "Labour",
-      "statements": 1905,
-      "n_attrs": 6
-    },
-    {
-      "id": "deborah-russell",
-      "name": "Deborah Russell",
-      "party": "Labour",
-      "statements": 1893,
-      "n_attrs": 6
-    },
-    {
-      "id": "peters",
-      "name": "Winston Peters",
-      "party": "NZ First",
-      "statements": 1701,
-      "n_attrs": 6
-    },
-    {
-      "id": "simon-watts",
-      "name": "Simon Watts",
-      "party": "National",
-      "statements": 1610,
+      "id": "seymour",
+      "name": "David Seymour",
+      "party": "ACT",
+      "statements": 2967,
       "n_attrs": 6
     },
     {
       "id": "rachel-brooking",
       "name": "Rachel Brooking",
       "party": "Labour",
-      "statements": 1599,
+      "statements": 2924,
       "n_attrs": 6
     },
     {
-      "id": "paul-goldsmith",
-      "name": "Paul Goldsmith",
-      "party": "National",
-      "statements": 1590,
-      "n_attrs": 6
-    },
-    {
-      "id": "louise-upston",
-      "name": "Louise Upston",
-      "party": "National",
-      "statements": 1559,
-      "n_attrs": 6
-    },
-    {
-      "id": "julie-anne-genter",
-      "name": "Julie Anne Genter",
-      "party": "Green",
-      "statements": 1529,
-      "n_attrs": 6
-    },
-    {
-      "id": "erica-stanford",
-      "name": "Erica Stanford",
-      "party": "National",
-      "statements": 1527,
-      "n_attrs": 6
-    },
-    {
-      "id": "helen-white",
-      "name": "Helen White",
+      "id": "arena-williams",
+      "name": "Arena Williams",
       "party": "Labour",
-      "statements": 1483,
+      "statements": 2881,
       "n_attrs": 6
     },
     {
-      "id": "andy-foster",
-      "name": "Andy Foster",
-      "party": "NZ First",
-      "statements": 1470,
+      "id": "simeon-brown",
+      "name": "Simeon Brown",
+      "party": "National",
+      "statements": 2852,
       "n_attrs": 6
     },
     {
-      "id": "tangi-utikere",
-      "name": "Tangi Utikere",
+      "id": "deborah-russell",
+      "name": "Deborah Russell",
       "party": "Labour",
-      "statements": 1451,
+      "statements": 2692,
       "n_attrs": 6
     },
     {
-      "id": "shane-jones",
-      "name": "Shane Jones",
-      "party": "NZ First",
-      "statements": 1429,
+      "id": "simon-watts",
+      "name": "Simon Watts",
+      "party": "National",
+      "statements": 2623,
+      "n_attrs": 6
+    },
+    {
+      "id": "ginny-andersen",
+      "name": "Ginny Andersen",
+      "party": "Labour",
+      "statements": 2588,
       "n_attrs": 6
     },
     {
       "id": "camilla-belich",
       "name": "Camilla Belich",
       "party": "Labour",
-      "statements": 1414,
+      "statements": 2303,
       "n_attrs": 6
     },
     {
-      "id": "ricardo-menendez-march",
-      "name": "Ricardo Men\u00e9ndez March",
+      "id": "julie-anne-genter",
+      "name": "Julie Anne Genter",
       "party": "Green",
-      "statements": 1408,
+      "statements": 2223,
+      "n_attrs": 6
+    },
+    {
+      "id": "paul-goldsmith",
+      "name": "Paul Goldsmith",
+      "party": "National",
+      "statements": 2205,
       "n_attrs": 6
     },
     {
       "id": "willie-jackson",
       "name": "Willie Jackson",
       "party": "Labour",
-      "statements": 1371,
+      "statements": 2177,
       "n_attrs": 6
     },
     {
-      "id": "james-meager",
-      "name": "James Meager",
+      "id": "louise-upston",
+      "name": "Louise Upston",
       "party": "National",
-      "statements": 1362,
+      "statements": 2134,
       "n_attrs": 6
     },
     {
-      "id": "chris-penk",
-      "name": "Chris Penk",
-      "party": "National",
-      "statements": 1347,
+      "id": "tangi-utikere",
+      "name": "Tangi Utikere",
+      "party": "Labour",
+      "statements": 2076,
       "n_attrs": 6
     },
     {
       "id": "steve-abel",
       "name": "Steve Abel",
       "party": "Green",
-      "statements": 1340,
+      "statements": 2073,
       "n_attrs": 6
     },
     {
-      "id": "kieran-mcanulty",
-      "name": "Kieran McAnulty",
+      "id": "helen-white",
+      "name": "Helen White",
       "party": "Labour",
-      "statements": 1310,
+      "statements": 2019,
       "n_attrs": 6
     },
     {
-      "id": "tama-potaka",
-      "name": "Tama Potaka",
-      "party": "National",
-      "statements": 1306,
+      "id": "ricardo-menendez-march",
+      "name": "Ricardo Men\u00e9ndez March",
+      "party": "Green",
+      "statements": 1999,
       "n_attrs": 6
     },
     {
-      "id": "ingrid-leary",
-      "name": "Ingrid Leary",
-      "party": "Labour",
-      "statements": 1265,
+      "id": "peters",
+      "name": "Winston Peters",
+      "party": "NZ First",
+      "statements": 1981,
       "n_attrs": 6
     },
     {
-      "id": "barbara-edmonds",
-      "name": "Barbara Edmonds",
-      "party": "Labour",
-      "statements": 1215,
+      "id": "andy-foster",
+      "name": "Andy Foster",
+      "party": "NZ First",
+      "statements": 1865,
       "n_attrs": 6
     },
     {
       "id": "megan-woods",
       "name": "Megan Woods",
       "party": "Labour",
-      "statements": 1198,
+      "statements": 1821,
       "n_attrs": 6
     },
     {
-      "id": "casey-costello",
-      "name": "Casey Costello",
-      "party": "NZ First",
-      "statements": 1189,
-      "n_attrs": 6
-    },
-    {
-      "id": "nicole-mckee",
-      "name": "Nicole McKee",
-      "party": "ACT",
-      "statements": 1173,
-      "n_attrs": 6
-    },
-    {
-      "id": "chris-hipkins",
-      "name": "Chris Hipkins",
+      "id": "ingrid-leary",
+      "name": "Ingrid Leary",
       "party": "Labour",
-      "statements": 1129,
-      "n_attrs": 6
-    },
-    {
-      "id": "swarbrick",
-      "name": "Chl\u00f6e Swarbrick",
-      "party": "Green",
-      "statements": 1064,
-      "n_attrs": 6
-    },
-    {
-      "id": "scott-willis",
-      "name": "Scott Willis",
-      "party": "Green",
-      "statements": 1035,
-      "n_attrs": 6
-    },
-    {
-      "id": "cameron-brewer",
-      "name": "Cameron Brewer",
-      "party": "National",
-      "statements": 1018,
-      "n_attrs": 6
-    },
-    {
-      "id": "willow-jean-prime",
-      "name": "Willow-Jean Prime",
-      "party": "Labour",
-      "statements": 995,
-      "n_attrs": 6
-    },
-    {
-      "id": "tamatha-paul",
-      "name": "Tamatha Paul",
-      "party": "Green",
-      "statements": 964,
-      "n_attrs": 6
-    },
-    {
-      "id": "debbie-ngarewa-packer",
-      "name": "Debbie Ngarewa-Packer",
-      "party": "Te P\u0101ti M\u0101ori",
-      "statements": 920,
-      "n_attrs": 6
-    },
-    {
-      "id": "penny-simmonds",
-      "name": "Penny Simmonds",
-      "party": "National",
-      "statements": 902,
-      "n_attrs": 6
-    },
-    {
-      "id": "brooke-van-velden",
-      "name": "Brooke van Velden",
-      "party": "ACT",
-      "statements": 890,
-      "n_attrs": 6
-    },
-    {
-      "id": "cameron-luxton",
-      "name": "Cameron Luxton",
-      "party": "ACT",
-      "statements": 878,
-      "n_attrs": 6
-    },
-    {
-      "id": "tom-rutherford",
-      "name": "Tom Rutherford",
-      "party": "National",
-      "statements": 867,
-      "n_attrs": 6
-    },
-    {
-      "id": "phil-twyford",
-      "name": "Phil Twyford",
-      "party": "Labour",
-      "statements": 845,
-      "n_attrs": 6
-    },
-    {
-      "id": "shanan-halbert",
-      "name": "Shanan Halbert",
-      "party": "Labour",
-      "statements": 842,
-      "n_attrs": 6
-    },
-    {
-      "id": "mariameno-kapa-kingi",
-      "name": "Mariameno Kapa-Kingi",
-      "party": "Te P\u0101ti M\u0101ori",
-      "statements": 840,
-      "n_attrs": 6
-    },
-    {
-      "id": "karen-chhour",
-      "name": "Karen Chhour",
-      "party": "ACT",
-      "statements": 839,
-      "n_attrs": 6
-    },
-    {
-      "id": "ayesha-verrall",
-      "name": "Ayesha Verrall",
-      "party": "Labour",
-      "statements": 833,
-      "n_attrs": 6
-    },
-    {
-      "id": "rima-nakhle",
-      "name": "Rima Nakhle",
-      "party": "National",
-      "statements": 830,
+      "statements": 1820,
       "n_attrs": 6
     },
     {
       "id": "simon-court",
       "name": "Simon Court",
       "party": "ACT",
-      "statements": 828,
+      "statements": 1810,
       "n_attrs": 6
     },
     {
-      "id": "dan-bidois",
-      "name": "Dan Bidois",
+      "id": "erica-stanford",
+      "name": "Erica Stanford",
       "party": "National",
-      "statements": 824,
+      "statements": 1758,
       "n_attrs": 6
     },
     {
-      "id": "peeni-henare",
-      "name": "Peeni Henare",
-      "party": "Labour",
-      "statements": 803,
+      "id": "shane-jones",
+      "name": "Shane Jones",
+      "party": "NZ First",
+      "statements": 1707,
       "n_attrs": 6
     },
     {
-      "id": "vanushi-walters",
-      "name": "Vanushi Walters",
-      "party": "Labour",
-      "statements": 794,
-      "n_attrs": 6
-    },
-    {
-      "id": "glen-bennett",
-      "name": "Glen Bennett",
-      "party": "Labour",
-      "statements": 776,
-      "n_attrs": 6
-    },
-    {
-      "id": "mark-mitchell",
-      "name": "Mark Mitchell",
+      "id": "james-meager",
+      "name": "James Meager",
       "party": "National",
-      "statements": 773,
+      "statements": 1674,
       "n_attrs": 6
     },
     {
-      "id": "lan-pham",
-      "name": "Lan Pham",
+      "id": "kieran-mcanulty",
+      "name": "Kieran McAnulty",
+      "party": "Labour",
+      "statements": 1638,
+      "n_attrs": 6
+    },
+    {
+      "id": "tama-potaka",
+      "name": "Tama Potaka",
+      "party": "National",
+      "statements": 1608,
+      "n_attrs": 6
+    },
+    {
+      "id": "brooke-van-velden",
+      "name": "Brooke van Velden",
+      "party": "ACT",
+      "statements": 1547,
+      "n_attrs": 6
+    },
+    {
+      "id": "nicole-mckee",
+      "name": "Nicole McKee",
+      "party": "ACT",
+      "statements": 1514,
+      "n_attrs": 6
+    },
+    {
+      "id": "barbara-edmonds",
+      "name": "Barbara Edmonds",
+      "party": "Labour",
+      "statements": 1461,
+      "n_attrs": 6
+    },
+    {
+      "id": "casey-costello",
+      "name": "Casey Costello",
+      "party": "NZ First",
+      "statements": 1437,
+      "n_attrs": 6
+    },
+    {
+      "id": "chris-penk",
+      "name": "Chris Penk",
+      "party": "National",
+      "statements": 1431,
+      "n_attrs": 6
+    },
+    {
+      "id": "chris-hipkins",
+      "name": "Chris Hipkins",
+      "party": "Labour",
+      "statements": 1426,
+      "n_attrs": 6
+    },
+    {
+      "id": "swarbrick",
+      "name": "Chl\u00f6e Swarbrick",
       "party": "Green",
-      "statements": 765,
+      "statements": 1422,
       "n_attrs": 6
     },
     {
-      "id": "reuben-davidson",
-      "name": "Reuben Davidson",
+      "id": "tamatha-paul",
+      "name": "Tamatha Paul",
+      "party": "Green",
+      "statements": 1307,
+      "n_attrs": 6
+    },
+    {
+      "id": "willow-jean-prime",
+      "name": "Willow-Jean Prime",
       "party": "Labour",
-      "statements": 758,
+      "statements": 1299,
       "n_attrs": 6
     },
     {
-      "id": "rachel-boyack",
-      "name": "Rachel Boyack",
-      "party": "Labour",
-      "statements": 756,
-      "n_attrs": 6
-    },
-    {
-      "id": "carmel-sepuloni",
-      "name": "Carmel Sepuloni",
-      "party": "Labour",
-      "statements": 748,
-      "n_attrs": 6
-    },
-    {
-      "id": "tracey-mclellan",
-      "name": "Tracey McLellan",
-      "party": "Labour",
-      "statements": 741,
-      "n_attrs": 6
-    },
-    {
-      "id": "tim-costley",
-      "name": "Tim Costley",
+      "id": "cameron-brewer",
+      "name": "Cameron Brewer",
       "party": "National",
-      "statements": 727,
+      "statements": 1298,
       "n_attrs": 6
     },
     {
-      "id": "catherine-wedd",
-      "name": "Catherine Wedd",
-      "party": "National",
-      "statements": 708,
+      "id": "scott-willis",
+      "name": "Scott Willis",
+      "party": "Green",
+      "statements": 1289,
       "n_attrs": 6
     },
     {
       "id": "damien-o'connor",
       "name": "Damien O'Connor",
       "party": "Labour",
-      "statements": 701,
+      "statements": 1261,
       "n_attrs": 6
     },
     {
-      "id": "huhana-lyndon",
-      "name": "H\u016bhana Lyndon",
+      "id": "lan-pham",
+      "name": "Lan Pham",
       "party": "Green",
-      "statements": 683,
+      "statements": 1255,
       "n_attrs": 6
     },
     {
-      "id": "francisco-hernandez",
-      "name": "Francisco Hernandez",
-      "party": "Green",
-      "statements": 662,
+      "id": "rachel-boyack",
+      "name": "Rachel Boyack",
+      "party": "Labour",
+      "statements": 1247,
+      "n_attrs": 6
+    },
+    {
+      "id": "karen-chhour",
+      "name": "Karen Chhour",
+      "party": "ACT",
+      "statements": 1140,
+      "n_attrs": 6
+    },
+    {
+      "id": "ayesha-verrall",
+      "name": "Ayesha Verrall",
+      "party": "Labour",
+      "statements": 1119,
+      "n_attrs": 6
+    },
+    {
+      "id": "penny-simmonds",
+      "name": "Penny Simmonds",
+      "party": "National",
+      "statements": 1104,
+      "n_attrs": 6
+    },
+    {
+      "id": "debbie-ngarewa-packer",
+      "name": "Debbie Ngarewa-Packer",
+      "party": "Te P\u0101ti M\u0101ori",
+      "statements": 1095,
+      "n_attrs": 6
+    },
+    {
+      "id": "mariameno-kapa-kingi",
+      "name": "Mariameno Kapa-Kingi",
+      "party": "Te P\u0101ti M\u0101ori",
+      "statements": 1066,
+      "n_attrs": 6
+    },
+    {
+      "id": "vanushi-walters",
+      "name": "Vanushi Walters",
+      "party": "Labour",
+      "statements": 1061,
+      "n_attrs": 6
+    },
+    {
+      "id": "phil-twyford",
+      "name": "Phil Twyford",
+      "party": "Labour",
+      "statements": 1055,
+      "n_attrs": 6
+    },
+    {
+      "id": "tom-rutherford",
+      "name": "Tom Rutherford",
+      "party": "National",
+      "statements": 1052,
       "n_attrs": 6
     },
     {
       "id": "priyanca-radhakrishnan",
       "name": "Priyanca Radhakrishnan",
       "party": "Labour",
-      "statements": 657,
+      "statements": 1051,
       "n_attrs": 6
     },
     {
-      "id": "carl-bates",
-      "name": "Carl Bates",
-      "party": "National",
-      "statements": 655,
-      "n_attrs": 6
-    },
-    {
-      "id": "davidson",
-      "name": "Marama Davidson",
-      "party": "Green",
-      "statements": 653,
-      "n_attrs": 6
-    },
-    {
-      "id": "kahurangi-carter",
-      "name": "Kahurangi Carter",
-      "party": "Green",
-      "statements": 647,
-      "n_attrs": 6
-    },
-    {
-      "id": "mark-patterson",
-      "name": "Mark Patterson",
-      "party": "NZ First",
-      "statements": 632,
-      "n_attrs": 6
-    },
-    {
-      "id": "rawiri-waititi",
-      "name": "Rawiri Waititi",
-      "party": "Te P\u0101ti M\u0101ori",
-      "statements": 623,
-      "n_attrs": 6
-    },
-    {
-      "id": "todd-stephenson",
-      "name": "Todd Stephenson",
+      "id": "cameron-luxton",
+      "name": "Cameron Luxton",
       "party": "ACT",
-      "statements": 622,
+      "statements": 1047,
       "n_attrs": 6
     },
     {
-      "id": "david-parker",
-      "name": "David Parker",
+      "id": "carmel-sepuloni",
+      "name": "Carmel Sepuloni",
       "party": "Labour",
-      "statements": 603,
+      "statements": 1039,
+      "n_attrs": 6
+    },
+    {
+      "id": "dan-bidois",
+      "name": "Dan Bidois",
+      "party": "National",
+      "statements": 1025,
+      "n_attrs": 6
+    },
+    {
+      "id": "shanan-halbert",
+      "name": "Shanan Halbert",
+      "party": "Labour",
+      "statements": 1015,
+      "n_attrs": 6
+    },
+    {
+      "id": "glen-bennett",
+      "name": "Glen Bennett",
+      "party": "Labour",
+      "statements": 1008,
+      "n_attrs": 6
+    },
+    {
+      "id": "mark-mitchell",
+      "name": "Mark Mitchell",
+      "party": "National",
+      "statements": 1003,
+      "n_attrs": 6
+    },
+    {
+      "id": "francisco-hernandez",
+      "name": "Francisco Hernandez",
+      "party": "Green",
+      "statements": 997,
+      "n_attrs": 6
+    },
+    {
+      "id": "peeni-henare",
+      "name": "Peeni Henare",
+      "party": "Labour",
+      "statements": 993,
+      "n_attrs": 6
+    },
+    {
+      "id": "tracey-mclellan",
+      "name": "Tracey McLellan",
+      "party": "Labour",
+      "statements": 981,
+      "n_attrs": 6
+    },
+    {
+      "id": "reuben-davidson",
+      "name": "Reuben Davidson",
+      "party": "Labour",
+      "statements": 980,
+      "n_attrs": 6
+    },
+    {
+      "id": "rima-nakhle",
+      "name": "Rima Nakhle",
+      "party": "National",
+      "statements": 966,
       "n_attrs": 6
     },
     {
       "id": "jan-tinetti",
       "name": "Jan Tinetti",
       "party": "Labour",
-      "statements": 594,
-      "n_attrs": 6
-    },
-    {
-      "id": "matt-doocey",
-      "name": "Matt Doocey",
-      "party": "National",
-      "statements": 580,
+      "statements": 944,
       "n_attrs": 6
     },
     {
       "id": "todd-mcclay",
       "name": "Todd McClay",
       "party": "National",
-      "statements": 566,
+      "statements": 934,
       "n_attrs": 6
     },
     {
-      "id": "parmjeet-parmar",
-      "name": "Parmjeet Parmar",
-      "party": "ACT",
-      "statements": 550,
-      "n_attrs": 6
-    },
-    {
-      "id": "andrew-bayly",
-      "name": "Andrew Bayly",
+      "id": "catherine-wedd",
+      "name": "Catherine Wedd",
       "party": "National",
-      "statements": 548,
+      "statements": 887,
       "n_attrs": 6
     },
     {
-      "id": "teanau-tuiono",
-      "name": "Teanau Tuiono",
+      "id": "davidson",
+      "name": "Marama Davidson",
       "party": "Green",
-      "statements": 530,
+      "statements": 855,
       "n_attrs": 6
     },
     {
-      "id": "hana-rawhiti-maipi-clarke",
-      "name": "Hana-Rawhiti Maipi-Clarke",
-      "party": "Te P\u0101ti M\u0101ori",
-      "statements": 521,
+      "id": "huhana-lyndon",
+      "name": "H\u016bhana Lyndon",
+      "party": "Green",
+      "statements": 839,
       "n_attrs": 6
     },
     {
-      "id": "shane-reti",
-      "name": "Shane Reti",
+      "id": "matt-doocey",
+      "name": "Matt Doocey",
       "party": "National",
-      "statements": 508,
+      "statements": 829,
+      "n_attrs": 6
+    },
+    {
+      "id": "tim-costley",
+      "name": "Tim Costley",
+      "party": "National",
+      "statements": 829,
+      "n_attrs": 6
+    },
+    {
+      "id": "kahurangi-carter",
+      "name": "Kahurangi Carter",
+      "party": "Green",
+      "statements": 827,
+      "n_attrs": 6
+    },
+    {
+      "id": "mark-patterson",
+      "name": "Mark Patterson",
+      "party": "NZ First",
+      "statements": 825,
+      "n_attrs": 6
+    },
+    {
+      "id": "carl-bates",
+      "name": "Carl Bates",
+      "party": "National",
+      "statements": 809,
+      "n_attrs": 6
+    },
+    {
+      "id": "david-parker",
+      "name": "David Parker",
+      "party": "Labour",
+      "statements": 794,
+      "n_attrs": 6
+    },
+    {
+      "id": "todd-stephenson",
+      "name": "Todd Stephenson",
+      "party": "ACT",
+      "statements": 764,
       "n_attrs": 6
     },
     {
       "id": "celia-wade-brown",
       "name": "Celia Wade-Brown",
       "party": "Green",
-      "statements": 507,
-      "n_attrs": 6
-    },
-    {
-      "id": "scott-simpson",
-      "name": "Scott Simpson",
-      "party": "National",
-      "statements": 505,
+      "statements": 751,
       "n_attrs": 6
     },
     {
       "id": "ryan-hamilton",
       "name": "Ryan Hamilton",
       "party": "National",
-      "statements": 497,
-      "n_attrs": 6
-    },
-    {
-      "id": "vanessa-weenink",
-      "name": "Vanessa Weenink",
-      "party": "National",
-      "statements": 495,
-      "n_attrs": 6
-    },
-    {
-      "id": "hamish-campbell",
-      "name": "Hamish Campbell",
-      "party": "National",
-      "statements": 490,
-      "n_attrs": 6
-    },
-    {
-      "id": "cushla-tangaere-manuel",
-      "name": "Cushla Tangaere-Manuel",
-      "party": "Labour",
-      "statements": 473,
-      "n_attrs": 6
-    },
-    {
-      "id": "collins",
-      "name": "Judith Collins",
-      "party": "National",
-      "statements": 461,
-      "n_attrs": 6
-    },
-    {
-      "id": "katie-nimon",
-      "name": "Katie Nimon",
-      "party": "National",
-      "statements": 442,
-      "n_attrs": 6
-    },
-    {
-      "id": "grant-mccallum",
-      "name": "Grant McCallum",
-      "party": "National",
-      "statements": 438,
-      "n_attrs": 6
-    },
-    {
-      "id": "carlos-cheung",
-      "name": "Carlos Cheung",
-      "party": "National",
-      "statements": 437,
+      "statements": 745,
       "n_attrs": 6
     },
     {
       "id": "andrew-hoggard",
       "name": "Andrew Hoggard",
       "party": "ACT",
-      "statements": 432,
+      "statements": 728,
+      "n_attrs": 6
+    },
+    {
+      "id": "rawiri-waititi",
+      "name": "Rawiri Waititi",
+      "party": "Te P\u0101ti M\u0101ori",
+      "statements": 720,
+      "n_attrs": 6
+    },
+    {
+      "id": "hana-rawhiti-maipi-clarke",
+      "name": "Hana-Rawhiti Maipi-Clarke",
+      "party": "Te P\u0101ti M\u0101ori",
+      "statements": 630,
+      "n_attrs": 6
+    },
+    {
+      "id": "parmjeet-parmar",
+      "name": "Parmjeet Parmar",
+      "party": "ACT",
+      "statements": 630,
+      "n_attrs": 6
+    },
+    {
+      "id": "teanau-tuiono",
+      "name": "Teanau Tuiono",
+      "party": "Green",
+      "statements": 596,
+      "n_attrs": 6
+    },
+    {
+      "id": "cushla-tangaere-manuel",
+      "name": "Cushla Tangaere-Manuel",
+      "party": "Labour",
+      "statements": 595,
       "n_attrs": 6
     },
     {
       "id": "nancy-lu",
       "name": "Nancy Lu",
       "party": "National",
-      "statements": 425,
+      "statements": 586,
       "n_attrs": 6
     },
     {
-      "id": "jamie-arbuckle",
-      "name": "Jamie Arbuckle",
-      "party": "NZ First",
-      "statements": 424,
+      "id": "katie-nimon",
+      "name": "Katie Nimon",
+      "party": "National",
+      "statements": 584,
       "n_attrs": 6
     },
     {
-      "id": "laura-mcclure",
-      "name": "Laura McClure",
-      "party": "ACT",
-      "statements": 411,
+      "id": "grant-mccallum",
+      "name": "Grant McCallum",
+      "party": "National",
+      "statements": 573,
+      "n_attrs": 6
+    },
+    {
+      "id": "hamish-campbell",
+      "name": "Hamish Campbell",
+      "party": "National",
+      "statements": 571,
+      "n_attrs": 6
+    },
+    {
+      "id": "shane-reti",
+      "name": "Shane Reti",
+      "party": "National",
+      "statements": 570,
+      "n_attrs": 6
+    },
+    {
+      "id": "scott-simpson",
+      "name": "Scott Simpson",
+      "party": "National",
+      "statements": 567,
+      "n_attrs": 6
+    },
+    {
+      "id": "vanessa-weenink",
+      "name": "Vanessa Weenink",
+      "party": "National",
+      "statements": 559,
+      "n_attrs": 6
+    },
+    {
+      "id": "andrew-bayly",
+      "name": "Andrew Bayly",
+      "party": "National",
+      "statements": 555,
       "n_attrs": 6
     },
     {
       "id": "takuta-ferris",
       "name": "T\u0101kuta Ferris",
       "party": "Te P\u0101ti M\u0101ori",
-      "statements": 410,
-      "n_attrs": 6
-    },
-    {
-      "id": "stuart-smith",
-      "name": "Stuart Smith",
-      "party": "National",
-      "statements": 390,
+      "statements": 555,
       "n_attrs": 6
     },
     {
       "id": "mike-butterick",
       "name": "Mike Butterick",
       "party": "National",
-      "statements": 347,
+      "statements": 525,
       "n_attrs": 6
     },
     {
-      "id": "sam-uffindell",
-      "name": "Sam Uffindell",
+      "id": "carlos-cheung",
+      "name": "Carlos Cheung",
       "party": "National",
-      "statements": 337,
+      "statements": 516,
       "n_attrs": 6
     },
     {
-      "id": "paulo-garcia",
-      "name": "Paulo Garcia",
-      "party": "National",
-      "statements": 330,
+      "id": "jamie-arbuckle",
+      "name": "Jamie Arbuckle",
+      "party": "NZ First",
+      "statements": 514,
       "n_attrs": 6
     },
     {
-      "id": "mark-cameron",
-      "name": "Mark Cameron",
+      "id": "laura-mcclure",
+      "name": "Laura McClure",
       "party": "ACT",
-      "statements": 326,
+      "statements": 505,
+      "n_attrs": 6
+    },
+    {
+      "id": "collins",
+      "name": "Judith Collins",
+      "party": "National",
+      "statements": 479,
+      "n_attrs": 6
+    },
+    {
+      "id": "stuart-smith",
+      "name": "Stuart Smith",
+      "party": "National",
+      "statements": 474,
       "n_attrs": 6
     },
     {
       "id": "nicola-grigg",
       "name": "Nicola Grigg",
       "party": "National",
-      "statements": 324,
-      "n_attrs": 6
-    },
-    {
-      "id": "jenny-marcroft",
-      "name": "Jenny Marcroft",
-      "party": "NZ First",
-      "statements": 317,
-      "n_attrs": 6
-    },
-    {
-      "id": "joseph-mooney",
-      "name": "Joseph Mooney",
-      "party": "National",
-      "statements": 313,
+      "statements": 437,
       "n_attrs": 6
     },
     {
       "id": "jo-luxton",
       "name": "Jo Luxton",
       "party": "Labour",
-      "statements": 308,
+      "statements": 426,
       "n_attrs": 6
     },
     {
-      "id": "tanya-unkovich",
-      "name": "Tanya Unkovich",
-      "party": "NZ First",
-      "statements": 297,
-      "n_attrs": 6
-    },
-    {
-      "id": "takutai-kemp",
-      "name": "Takutai Kemp",
-      "party": "Te P\u0101ti M\u0101ori",
-      "statements": 294,
-      "n_attrs": 6
-    },
-    {
-      "id": "dana-kirkpatrick",
-      "name": "Dana Kirkpatrick",
+      "id": "paulo-garcia",
+      "name": "Paulo Garcia",
       "party": "National",
-      "statements": 292,
+      "statements": 420,
+      "n_attrs": 6
+    },
+    {
+      "id": "sam-uffindell",
+      "name": "Sam Uffindell",
+      "party": "National",
+      "statements": 400,
+      "n_attrs": 6
+    },
+    {
+      "id": "joseph-mooney",
+      "name": "Joseph Mooney",
+      "party": "National",
+      "statements": 395,
       "n_attrs": 6
     },
     {
       "id": "lemauga-lydia-sosene",
       "name": "Lemauga Lydia Sosene",
       "party": "Labour",
-      "statements": 276,
+      "statements": 359,
+      "n_attrs": 6
+    },
+    {
+      "id": "dana-kirkpatrick",
+      "name": "Dana Kirkpatrick",
+      "party": "National",
+      "statements": 356,
+      "n_attrs": 6
+    },
+    {
+      "id": "mark-cameron",
+      "name": "Mark Cameron",
+      "party": "ACT",
+      "statements": 354,
+      "n_attrs": 6
+    },
+    {
+      "id": "jenny-marcroft",
+      "name": "Jenny Marcroft",
+      "party": "NZ First",
+      "statements": 344,
+      "n_attrs": 6
+    },
+    {
+      "id": "tanya-unkovich",
+      "name": "Tanya Unkovich",
+      "party": "NZ First",
+      "statements": 337,
       "n_attrs": 6
     },
     {
       "id": "david-macleod",
       "name": "David MacLeod",
       "party": "National",
-      "statements": 273,
+      "statements": 336,
       "n_attrs": 6
     },
     {
-      "id": "tim-van-de-molen",
-      "name": "Tim van de Molen",
-      "party": "National",
-      "statements": 247,
-      "n_attrs": 6
-    },
-    {
-      "id": "grant-robertson",
-      "name": "Grant Robertson",
-      "party": "Labour",
-      "statements": 239,
-      "n_attrs": 6
-    },
-    {
-      "id": "greg-o'connor",
-      "name": "Greg O'Connor",
-      "party": "Labour",
-      "statements": 231,
-      "n_attrs": 6
-    },
-    {
-      "id": "suze-redmayne",
-      "name": "Suze Redmayne",
-      "party": "National",
-      "statements": 223,
-      "n_attrs": 6
-    },
-    {
-      "id": "adrian-rurawhe",
-      "name": "Adrian Rurawhe",
-      "party": "Labour",
-      "statements": 213,
-      "n_attrs": 6
-    },
-    {
-      "id": "miles-anderson",
-      "name": "Miles Anderson",
-      "party": "National",
-      "statements": 210,
-      "n_attrs": 6
-    },
-    {
-      "id": "jenny-salesa",
-      "name": "Jenny Salesa",
-      "party": "Labour",
-      "statements": 208,
-      "n_attrs": 6
-    },
-    {
-      "id": "james-shaw",
-      "name": "James Shaw",
-      "party": "Green",
-      "statements": 183,
-      "n_attrs": 6
-    },
-    {
-      "id": "oriini-kaipara",
-      "name": "Oriini Kaipara",
+      "id": "takutai-kemp",
+      "name": "Takutai Kemp",
       "party": "Te P\u0101ti M\u0101ori",
-      "statements": 182,
-      "n_attrs": 6
-    },
-    {
-      "id": "greg-fleming",
-      "name": "Greg Fleming",
-      "party": "National",
-      "statements": 172,
-      "n_attrs": 6
-    },
-    {
-      "id": "melissa-lee",
-      "name": "Melissa Lee",
-      "party": "National",
-      "statements": 167,
+      "statements": 325,
       "n_attrs": 6
     },
     {
       "id": "mike-davidson",
       "name": "Mike Davidson",
       "party": "Green",
-      "statements": 121,
+      "statements": 321,
+      "n_attrs": 6
+    },
+    {
+      "id": "oriini-kaipara",
+      "name": "Oriini Kaipara",
+      "party": "Te P\u0101ti M\u0101ori",
+      "statements": 315,
+      "n_attrs": 6
+    },
+    {
+      "id": "grant-robertson",
+      "name": "Grant Robertson",
+      "party": "Labour",
+      "statements": 295,
+      "n_attrs": 6
+    },
+    {
+      "id": "suze-redmayne",
+      "name": "Suze Redmayne",
+      "party": "National",
+      "statements": 288,
+      "n_attrs": 6
+    },
+    {
+      "id": "jenny-salesa",
+      "name": "Jenny Salesa",
+      "party": "Labour",
+      "statements": 278,
+      "n_attrs": 6
+    },
+    {
+      "id": "tim-van-de-molen",
+      "name": "Tim van de Molen",
+      "party": "National",
+      "statements": 272,
+      "n_attrs": 6
+    },
+    {
+      "id": "miles-anderson",
+      "name": "Miles Anderson",
+      "party": "National",
+      "statements": 253,
+      "n_attrs": 6
+    },
+    {
+      "id": "greg-o'connor",
+      "name": "Greg O'Connor",
+      "party": "Labour",
+      "statements": 250,
+      "n_attrs": 6
+    },
+    {
+      "id": "james-shaw",
+      "name": "James Shaw",
+      "party": "Green",
+      "statements": 246,
+      "n_attrs": 6
+    },
+    {
+      "id": "adrian-rurawhe",
+      "name": "Adrian Rurawhe",
+      "party": "Labour",
+      "statements": 235,
+      "n_attrs": 6
+    },
+    {
+      "id": "dan-rosewarne",
+      "name": "Dan Rosewarne",
+      "party": "Labour",
+      "statements": 231,
+      "n_attrs": 6
+    },
+    {
+      "id": "melissa-lee",
+      "name": "Melissa Lee",
+      "party": "National",
+      "statements": 209,
+      "n_attrs": 6
+    },
+    {
+      "id": "greg-fleming",
+      "name": "Greg Fleming",
+      "party": "National",
+      "statements": 203,
       "n_attrs": 6
     },
     {
       "id": "david-wilson",
       "name": "David Wilson",
       "party": "NZ First",
-      "statements": 116,
-      "n_attrs": 6
-    },
-    {
-      "id": "benjamin-doyle",
-      "name": "Benjamin Doyle",
-      "party": "Green",
-      "statements": 87,
+      "statements": 181,
       "n_attrs": 6
     },
     {
       "id": "georgie-dansey",
       "name": "Georgie Dansey",
       "party": "Labour",
-      "statements": 78,
+      "statements": 171,
+      "n_attrs": 6
+    },
+    {
+      "id": "benjamin-doyle",
+      "name": "Benjamin Doyle",
+      "party": "Green",
+      "statements": 118,
       "n_attrs": 6
     },
     {
@@ -972,13 +979,6 @@
       "name": "Darleen Tana",
       "party": "Independent",
       "statements": 66,
-      "n_attrs": 6
-    },
-    {
-      "id": "dan-rosewarne",
-      "name": "Dan Rosewarne",
-      "party": "Labour",
-      "statements": 61,
       "n_attrs": 6
     },
     {
@@ -999,16 +999,16 @@
       "id": "golriz-ghahraman",
       "name": "Golriz Ghahraman",
       "party": "Green",
-      "statements": 17,
+      "statements": 18,
       "n_attrs": 6
     }
   ],
   "instrument": {
     "quotes": {
       "sampled": 800,
-      "checkable": 82602,
-      "statements": 82602,
-      "sitting_days": 196,
+      "checkable": 108051,
+      "statements": 108051,
+      "sitting_days": 227,
       "totals": {
         "n": 800,
         "verbatim": 800,
@@ -1018,43 +1018,43 @@
       },
       "per_attribute": {
         "divination": {
-          "n": 19,
-          "verbatim": 19,
+          "n": 24,
+          "verbatim": 24,
           "spliced": 0,
           "missing": 0,
           "truncated": 0
         },
         "veracity": {
-          "n": 248,
-          "verbatim": 248,
+          "n": 241,
+          "verbatim": 241,
           "spliced": 0,
           "missing": 0,
           "truncated": 0
         },
         "rigor": {
-          "n": 129,
-          "verbatim": 129,
+          "n": 141,
+          "verbatim": 141,
           "spliced": 0,
           "missing": 0,
           "truncated": 0
         },
         "focus": {
-          "n": 147,
-          "verbatim": 147,
+          "n": 143,
+          "verbatim": 143,
           "spliced": 0,
           "missing": 0,
           "truncated": 0
         },
         "civility": {
-          "n": 93,
-          "verbatim": 93,
+          "n": 85,
+          "verbatim": 85,
           "spliced": 0,
           "missing": 0,
           "truncated": 0
         },
         "specificity": {
-          "n": 164,
-          "verbatim": 164,
+          "n": 166,
+          "verbatim": 166,
           "spliced": 0,
           "missing": 0,
           "truncated": 0
@@ -1070,165 +1070,76 @@
     "overlap": {
       "coverage": {
         "civility": {
-          "n": 8993,
-          "mean": 0.5991
+          "n": 12200,
+          "mean": 0.6089
         },
         "specificity": {
-          "n": 17820,
-          "mean": 0.6452
+          "n": 24426,
+          "mean": 0.6384
         },
         "rigor": {
-          "n": 13082,
-          "mean": 0.4651
+          "n": 18479,
+          "mean": 0.4693
         },
         "focus": {
-          "n": 14462,
-          "mean": 0.6972
-        },
-        "acuity": {
-          "n": 11346,
-          "mean": 0.5711
-        },
-        "calibration": {
-          "n": 42641,
-          "mean": 0.5014
+          "n": 19812,
+          "mean": 0.7109
         }
       },
       "pairs": [
         {
           "a": "focus",
           "b": "civility",
-          "r": 0.6592368675007224,
-          "n_both": 2294,
-          "share_a": 0.15862259715115476,
-          "share_b": 0.2550872901145335,
-          "jaccard": 0.10840697509569491
+          "r": 0.6279981755026828,
+          "n_both": 2892,
+          "share_a": 0.14597213809812234,
+          "share_b": 0.23704918032786884,
+          "jaccard": 0.09931318681318681
         },
         {
           "a": "focus",
           "b": "rigor",
-          "r": 0.5802298027508956,
-          "n_both": 2418,
-          "share_a": 0.1671967915917577,
-          "share_b": 0.1848341232227488,
-          "jaccard": 0.09623497572235931
+          "r": 0.5869332683485255,
+          "n_both": 3482,
+          "share_a": 0.17575206945285685,
+          "share_b": 0.18843010985442935,
+          "jaccard": 0.10003160102272401
         },
         {
           "a": "focus",
           "b": "specificity",
-          "r": 0.605490481228294,
-          "n_both": 3289,
-          "share_a": 0.22742359286405753,
-          "share_b": 0.1845679012345679,
-          "jaccard": 0.11344117545614459
-        },
-        {
-          "a": "focus",
-          "b": "acuity",
-          "r": 0.3263968832322637,
-          "n_both": 854,
-          "share_a": 0.0590513068731849,
-          "share_b": 0.07526881720430108,
-          "jaccard": 0.03422297026528813
-        },
-        {
-          "a": "focus",
-          "b": "calibration",
-          "r": 0.4369224210303285,
-          "n_both": 3535,
-          "share_a": 0.24443368828654405,
-          "share_b": 0.08290143289322482,
-          "jaccard": 0.06599089008363201
+          "r": 0.6079980633936711,
+          "n_both": 4838,
+          "share_a": 0.24419543710882294,
+          "share_b": 0.19806763285024154,
+          "jaccard": 0.12279187817258884
         },
         {
           "a": "civility",
           "b": "rigor",
-          "r": 0.4931935545854702,
-          "n_both": 796,
-          "share_a": 0.08851328811297676,
-          "share_b": 0.060846965295826325,
-          "jaccard": 0.03740777292165985
+          "r": 0.502285433022439,
+          "n_both": 1173,
+          "share_a": 0.09614754098360656,
+          "share_b": 0.06347746090156393,
+          "jaccard": 0.039754626177726564
         },
         {
           "a": "civility",
           "b": "specificity",
-          "r": -0.12690435028140362,
-          "n_both": 277,
-          "share_a": 0.03080173468253086,
-          "share_b": 0.015544332210998877,
-          "jaccard": 0.01043864938197166
-        },
-        {
-          "a": "civility",
-          "b": "acuity",
-          "r": 0.29329872820114156,
-          "n_both": 513,
-          "share_a": 0.05704436784165462,
-          "share_b": 0.0452141723955579,
-          "jaccard": 0.025875113487339858
-        },
-        {
-          "a": "civility",
-          "b": "calibration",
-          "r": 0.3930386733168688,
-          "n_both": 2063,
-          "share_a": 0.22940064494606915,
-          "share_b": 0.04838066649468821,
-          "jaccard": 0.04161707449920316
+          "r": -0.09333414498171747,
+          "n_both": 461,
+          "share_a": 0.03778688524590164,
+          "share_b": 0.018873331695734054,
+          "jaccard": 0.012747131204202958
         },
         {
           "a": "rigor",
           "b": "specificity",
-          "r": 0.5960135872559392,
-          "n_both": 1055,
-          "share_a": 0.08064516129032258,
-          "share_b": 0.05920314253647587,
-          "jaccard": 0.03534693604047308
-        },
-        {
-          "a": "rigor",
-          "b": "acuity",
-          "r": 0.3233060215505703,
-          "n_both": 628,
-          "share_a": 0.04800489221831524,
-          "share_b": 0.05534990304953288,
-          "jaccard": 0.02638655462184874
-        },
-        {
-          "a": "rigor",
-          "b": "calibration",
-          "r": 0.46847194397059033,
-          "n_both": 4880,
-          "share_a": 0.3730316465372267,
-          "share_b": 0.11444384512558337,
-          "jaccard": 0.09598174773321795
-        },
-        {
-          "a": "specificity",
-          "b": "acuity",
-          "r": 0.3112359102483631,
-          "n_both": 707,
-          "share_a": 0.039674523007856344,
-          "share_b": 0.0623127093248722,
-          "jaccard": 0.02484275624582733
-        },
-        {
-          "a": "specificity",
-          "b": "calibration",
-          "r": 0.12706970055502015,
-          "n_both": 3085,
-          "share_a": 0.17312008978675644,
-          "share_b": 0.07234820946975916,
-          "jaccard": 0.05376812604573341
-        },
-        {
-          "a": "acuity",
-          "b": "calibration",
-          "r": 0.21408196650250796,
-          "n_both": 929,
-          "share_a": 0.08187907632645866,
-          "share_b": 0.021786543467554702,
-          "jaccard": 0.017509140940103283
+          "r": 0.6033662280446951,
+          "n_both": 1841,
+          "share_a": 0.09962660317116727,
+          "share_b": 0.07537050683697699,
+          "jaccard": 0.044832456653029415
         }
       ],
       "min_n": 30,
@@ -1236,56 +1147,56 @@
         {
           "a": "focus",
           "b": "civility",
-          "r": 0.6592368675007224,
-          "n_both": 2294,
-          "share_a": 0.15862259715115476,
-          "share_b": 0.2550872901145335,
-          "jaccard": 0.10840697509569491
+          "r": 0.6279981755026828,
+          "n_both": 2892,
+          "share_a": 0.14597213809812234,
+          "share_b": 0.23704918032786884,
+          "jaccard": 0.09931318681318681
         },
         {
           "a": "focus",
           "b": "specificity",
-          "r": 0.605490481228294,
-          "n_both": 3289,
-          "share_a": 0.22742359286405753,
-          "share_b": 0.1845679012345679,
-          "jaccard": 0.11344117545614459
+          "r": 0.6079980633936711,
+          "n_both": 4838,
+          "share_a": 0.24419543710882294,
+          "share_b": 0.19806763285024154,
+          "jaccard": 0.12279187817258884
         },
         {
           "a": "rigor",
           "b": "specificity",
-          "r": 0.5960135872559392,
-          "n_both": 1055,
-          "share_a": 0.08064516129032258,
-          "share_b": 0.05920314253647587,
-          "jaccard": 0.03534693604047308
+          "r": 0.6033662280446951,
+          "n_both": 1841,
+          "share_a": 0.09962660317116727,
+          "share_b": 0.07537050683697699,
+          "jaccard": 0.044832456653029415
         },
         {
           "a": "focus",
           "b": "rigor",
-          "r": 0.5802298027508956,
-          "n_both": 2418,
-          "share_a": 0.1671967915917577,
-          "share_b": 0.1848341232227488,
-          "jaccard": 0.09623497572235931
+          "r": 0.5869332683485255,
+          "n_both": 3482,
+          "share_a": 0.17575206945285685,
+          "share_b": 0.18843010985442935,
+          "jaccard": 0.10003160102272401
         },
         {
           "a": "civility",
           "b": "rigor",
-          "r": 0.4931935545854702,
-          "n_both": 796,
-          "share_a": 0.08851328811297676,
-          "share_b": 0.060846965295826325,
-          "jaccard": 0.03740777292165985
+          "r": 0.502285433022439,
+          "n_both": 1173,
+          "share_a": 0.09614754098360656,
+          "share_b": 0.06347746090156393,
+          "jaccard": 0.039754626177726564
         },
         {
-          "a": "rigor",
-          "b": "calibration",
-          "r": 0.46847194397059033,
-          "n_both": 4880,
-          "share_a": 0.3730316465372267,
-          "share_b": 0.11444384512558337,
-          "jaccard": 0.09598174773321795
+          "a": "civility",
+          "b": "specificity",
+          "r": -0.09333414498171747,
+          "n_both": 461,
+          "share_a": 0.03778688524590164,
+          "share_b": 0.018873331695734054,
+          "jaccard": 0.012747131204202958
         }
       ],
       "redundant": []
@@ -1340,7 +1251,7 @@
     {
       "label": "Attribute scores + evidence (JSONL)",
       "url": "https://huggingface.co/datasets/act65/nz-pol-scorecards/resolve/main/site/examples.jsonl?download=true",
-      "note": "109,743 scored, sourced statements \u00b7 92 MB"
+      "note": "147,760 scored, sourced statements \u00b7 92 MB"
     },
     {
       "label": "Per-MP scores (JSONL)",

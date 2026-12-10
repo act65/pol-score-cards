@@ -1,8 +1,8 @@
 {
   "sampled": 800,
-  "checkable": 82602,
-  "statements": 82602,
-  "sitting_days": 196,
+  "checkable": 108051,
+  "statements": 108051,
+  "sitting_days": 227,
   "totals": {
     "n": 800,
     "verbatim": 800,
@@ -12,43 +12,43 @@
   },
   "per_attribute": {
     "divination": {
-      "n": 19,
-      "verbatim": 19,
+      "n": 24,
+      "verbatim": 24,
       "spliced": 0,
       "missing": 0,
       "truncated": 0
     },
     "veracity": {
-      "n": 248,
-      "verbatim": 248,
+      "n": 241,
+      "verbatim": 241,
       "spliced": 0,
       "missing": 0,
       "truncated": 0
     },
     "rigor": {
-      "n": 129,
-      "verbatim": 129,
+      "n": 141,
+      "verbatim": 141,
       "spliced": 0,
       "missing": 0,
       "truncated": 0
     },
     "focus": {
-      "n": 147,
-      "verbatim": 147,
+      "n": 143,
+      "verbatim": 143,
       "spliced": 0,
       "missing": 0,
       "truncated": 0
     },
     "civility": {
-      "n": 93,
-      "verbatim": 93,
+      "n": 85,
+      "verbatim": 85,
       "spliced": 0,
       "missing": 0,
       "truncated": 0
     },
     "specificity": {
-      "n": 164,
-      "verbatim": 164,
+      "n": 166,
+      "verbatim": 166,
       "spliced": 0,
       "missing": 0,
       "truncated": 0

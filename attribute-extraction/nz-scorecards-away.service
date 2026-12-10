@@ -63,7 +63,7 @@ Type=simple
 WorkingDirectory=/home/act65/Documents/repos/pol-score-cards/attribute-extraction
 Environment=PYTHONUNBUFFERED=1
 Environment=PATH=/home/act65/.local/bin:/home/act65/miniconda3/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/bin/sh -c '/home/act65/miniconda3/bin/python tonight.py burst --until "2026-12-05 09:00" --stages acuity; exec /home/act65/miniconda3/bin/python tonight.py burst --until "2026-12-05 09:00" --stages calibration,windows'
+ExecStart=/home/act65/miniconda3/bin/python tonight.py burst --until "2026-12-11 09:00" --stages windows
 Restart=on-failure
 RestartSec=300
 # Exit 1 means this invocation is malformed -- a deadline already in the past
@@ -145,3 +145,8 @@ WantedBy=default.target
 # --- 2026-12-04 23:15: night 3, to 09:00, spend the rest of the week --------
 # Night 2 hit the subscription cap mid-acuity: 704 of 826 done, 122 left;
 # calibration and windows never started. Same chain tonight.
+# --- 2026-12-08 15:40: night 4, to 09:00 ------------------------------------
+# Night 3 finished acuity (7,117/7,117). Left: calibration 655, main 1,096.
+# --- 2026-12-10: night 5, 22:00 -> 09:00, main pass only ---------------------
+# Night 4 finished calibration (7,117/7,117). Left: main 513 windows (~10.5h).
+# Started at 22:00 by a one-shot transient timer (systemd-run --on-calendar).
