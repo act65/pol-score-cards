@@ -128,6 +128,45 @@ def prep_day(parts: list) -> list:
     return [b for b in blocks if len(b["text"]) > 80]
 
 
+# The REFERENCE segmenter (2026-12-10). `_TAG_RE` above allows one bracket group,
+# so `NAME (Party) (17:30) :` -- the label that opens most debate speeches -- is
+# missed, and a speech following the presiding officer is swallowed by a
+# procedural turn and dropped (16.7% of member speech; SEGMENTATION_COVERAGE.md).
+# This version accepts any number of bracket groups and the oral-question
+# 'to the Minister for ...' clause, and only opens a turn on a label that resolves
+# to a roster MP. prep_day is deliberately NOT switched to it: that would re-cut
+# every window and orphan the published window ids. The v4 re-run switches.
+_LABEL = re.compile(
+    # name, then any number of "(Party—Electorate)" / "(15:06)" groups, then an
+    # optional oral-question "to the Minister for ..." clause, then the colon.
+    r"^[ \t]*((?:(?:Rt|Right) )?(?:Hon |Dr |Sir |Dame )*[A-Z\u00C0-\u017F][\w\u00C0-\u017F’'.-]*"
+    r"(?: [\w\u00C0-\u017F’'.-]+){0,4})"
+    r"(?:[ \t]*\([^)\n]{0,80}\))*"
+    r"(?:[ \t]+to the [^:\n]{0,160})?"
+    r"[ \t]*:", re.M)
+
+
+def speaker_turns_strict(raw: str, R) -> list:
+    """[(mp_id|'__proc__'|None, label, text)] from raw Hansard day text.
+
+    A line opens a turn only if its label resolves to an MP or is a presiding
+    officer; anything else ("Question:", "Clause 3:") stays in the current turn."""
+    cuts = []
+    for m in _LABEL.finditer(raw):
+        label = m.group(1).strip()
+        if _is_procedural(label) or label.upper().endswith("SPEAKER"):
+            cuts.append((m.start(), m.end(), "__proc__", label))
+            continue
+        mid = R.match(label)
+        if mid:
+            cuts.append((m.start(), m.end(), mid, label))
+    out = []
+    for i, (st_, en, mid, label) in enumerate(cuts):
+        nxt = cuts[i + 1][0] if i + 1 < len(cuts) else len(raw)
+        out.append((mid, label, raw[en:nxt]))
+    return out
+
+
 def _toks(s: str) -> int:
     # cheap, consistent estimate; ~4 chars/token for English prose
     return max(1, len(s) // 4)

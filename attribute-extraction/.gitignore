@@ -21,3 +21,6 @@
 # which this does NOT shrink.
 site_data_full/
 site_data_v2/
+
+# the instrument registry is source, not output
+!instruments.json

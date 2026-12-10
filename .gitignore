@@ -230,3 +230,9 @@ attribute-extraction/hansard_scores_full.jsonl
 attribute-extraction/release_scores.jsonl
 attribute-extraction/presser_scores.jsonl
 attribute-extraction/hf_release/
+# 2026-12-10: instrument-split and recovered-opening score files, eval outputs
+attribute-extraction/*_scores_v3_*.jsonl
+attribute-extraction/*.jsonl.bak
+attribute-extraction/rescore_claude-*.jsonl
+attribute-extraction/usage_rescore.jsonl
+attribute-extraction/rescore_run.log

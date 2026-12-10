@@ -164,6 +164,18 @@ CALL_TIMEOUT = "900"
 # (yield falls as the system prompt grows) and duplicate Acuity/Calibration rows
 # beside their own files. Caught 2026-11-19 before extending the term.
 MAIN_ATTRS = "civility,divination,focus,rigor,specificity,veracity"
+# ...and to its original PROMPTS. The 2026-09-27 Focus/Veracity edit made the
+# term extension a different instrument (main-v3.1, +4 pts Focus/Civility);
+# instruments.json names both, and extract_hansard refuses to mix them.
+MAIN_PROMPTS = "prompts_main_v3_0924"
+
+# Speech openings prep_day dropped (recover_openings.py), windowed with ids
+# "<date>#r<i>" into files of their own. Main + calibration only: the blocks
+# carry no preceding turn, so Acuity would score every opening as engaging
+# nothing.
+RECOVERED_BLOCKS = "../data/corpus/hansard_recovered_blocks.jsonl"
+RECOVERED_MAIN = "hansard_scores_v3_recovered.jsonl"
+RECOVERED_CALIBRATION = "calibration_scores_v3_recovered.jsonl"
 
 # Two settings the 2026-08-07 experiments decided:
 #
@@ -219,13 +231,16 @@ def _plan_size(stage: str, model: str, backend: str) -> int:
 
     pilot_scope = stage in ("pilot", "positions")
     attrs = {"positions": "positions", "acuity": "acuity",
-         "calibration": "calibration"}.get(stage, MAIN_ATTRS)
+         "calibration": "calibration",
+         "recover_calibration": "calibration"}.get(stage, MAIN_ATTRS)
     cmd = [PY, "extract_hansard.py", "--dry_run",
            "--attrs", attrs,
            "--since", f"{PILOT_MONTH}-01" if pilot_scope else SINCE,
            "--until", PILOT_MONTH if pilot_scope else "",
            "--window_tokens", WINDOW_TOKENS, "--model", model,
            "--backend", backend]
+    if stage.startswith("recover_"):
+        cmd += ["--blocks_file", RECOVERED_BLOCKS, "--window_prefix", "r"]
     try:
         proc = subprocess.run(cmd, cwd=HERE, capture_output=True, text=True,
                               timeout=300)
@@ -327,6 +342,18 @@ def _pass(stage: str, timeout_s: float, model: str, backend: str) -> int:
                "--window_tokens", WINDOW_TOKENS, "--workers", WORKERS,
                "--timeout", CALL_TIMEOUT,
                "--backend", backend, "--model", model, "--out", CALIBRATION]
+    elif stage in ("recover_main", "recover_calibration"):
+        main = stage == "recover_main"
+        cmd = [PY, "extract_hansard.py",
+               "--attrs", MAIN_ATTRS if main else "calibration",
+               "--blocks_file", RECOVERED_BLOCKS, "--window_prefix", "r",
+               "--since", SINCE, "--until", "",
+               "--window_tokens", WINDOW_TOKENS, "--workers", WORKERS,
+               "--timeout", CALL_TIMEOUT,
+               "--backend", backend, "--model", model,
+               "--out", RECOVERED_MAIN if main else RECOVERED_CALIBRATION]
+        if main:
+            cmd += ["--prompts_dir", MAIN_PROMPTS]
     elif stage == "positions":
         # Record-tier extraction: a stated position and a commitment, no score.
         # Feeds data/authenticity_score.py and the Strength ledger join, and
@@ -339,6 +366,7 @@ def _pass(stage: str, timeout_s: float, model: str, backend: str) -> int:
                "--backend", backend, "--model", model, "--out", POSITIONS]
     else:
         cmd = [PY, "extract_hansard.py", "--attrs", MAIN_ATTRS,
+               "--prompts_dir", MAIN_PROMPTS,
                "--since", f"{PILOT_MONTH}-01" if stage == "pilot" else SINCE,
                "--until", PILOT_MONTH if stage == "pilot" else "",
                "--window_tokens", WINDOW_TOKENS, "--workers", WORKERS,
@@ -381,6 +409,8 @@ def status() -> None:
     print(f"Q/A pairs scored:     {_count(QA_SCORES):,}  ({QA_SCORES})")
     print(f"acuity windows:       {_count(ACUITY):,}  ({ACUITY})")
     print(f"calibration windows:  {_count(CALIBRATION):,}  ({CALIBRATION})")
+    print(f"recovered (main):     {_count(RECOVERED_MAIN):,}  ({RECOVERED_MAIN})")
+    print(f"recovered (calib.):   {_count(RECOVERED_CALIBRATION):,}  ({RECOVERED_CALIBRATION})")
     print(f"resolved claims:      {_count(RESOLVED):,}  ({RESOLVED})")
     for name in ("ATTRIBUTE_OVERLAP_v3.md", "QUOTE_AUDIT_v3.md"):
         p = os.path.join(HERE, name)
@@ -416,7 +446,7 @@ def run(hours: float = 10.0, stage: str = "pilot", model: str = MODEL,
         run(hours=left, stage="windows", model=model, backend=backend)
         return
     if stage not in ("pilot", "windows", "acuity", "calibration",
-                     "questions", "positions", "ab_prompt",
+                     "recover_main", "recover_calibration", "questions", "positions", "ab_prompt",
                      "resolve_divination", "resolve_veracity"):
         raise SystemExit("--stage must be pilot | windows | acuity | "
                          "calibration | questions | positions | "
@@ -427,6 +457,8 @@ def run(hours: float = 10.0, stage: str = "pilot", model: str = MODEL,
                 "positions": POSITIONS,
                 "acuity": ACUITY,
                 "calibration": CALIBRATION,
+                "recover_main": RECOVERED_MAIN,
+                "recover_calibration": RECOVERED_CALIBRATION,
                 "resolve_divination": RESOLVED,
                 "resolve_veracity": RESOLVED}.get(stage, SCORES)
     deadline = time.time() + hours * 3600
@@ -434,7 +466,8 @@ def run(hours: float = 10.0, stage: str = "pilot", model: str = MODEL,
     # written == windows scored). For `questions` the plan is in CALLS and for
     # the resolvers it is in ITEMS, neither of which is comparable to a row
     # count — so they get no target and stop when the runner says EX_DONE.
-    if stage in ("pilot", "windows", "acuity", "calibration"):
+    if stage in ("pilot", "windows", "acuity", "calibration",
+                 "recover_main", "recover_calibration"):
         target = target or _plan_size(stage, model, backend)
     else:
         target = 0

@@ -143,6 +143,7 @@ NIGHTLY_PLAN = ("resolve_veracity",)
 # in the first second rather than being silently skipped all night. Mirrors
 # overnight_run.run's own whitelist; keep them together.
 KNOWN_STAGES = frozenset({"pilot", "windows", "acuity", "calibration",
+                          "recover_main", "recover_calibration",
                           "questions", "positions", "ab_prompt",
                           "resolve_divination", "resolve_veracity"})
 

@@ -35,6 +35,7 @@ time-bounded, and runs the instrument audits at the end.
 """
 
 import collections
+import hashlib
 import json
 import os
 import threading
@@ -110,6 +111,46 @@ def _saved_ids(path, window_tokens=None):
     return ids
 
 
+INSTRUMENTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "instruments.json")
+
+
+def check_instrument(out, prompt_sha, schema_sha, registry=INSTRUMENTS):
+    """Refuse to write rows from an unregistered instrument, or into a file
+    that already holds a different one. Returns the instrument's name.
+
+    One file, one instrument: hansard_scores_v3.jsonl once silently held two
+    prompt versions (2026-09-27), which shifted Focus and Civility by ~4 points
+    on the windows scored after the change. Rows carry prompt_sha/schema_sha;
+    rows written before stamping are assigned by the registry's `legacy_files`.
+    """
+    reg = json.load(open(registry, encoding="utf-8"))
+    name = next((n for n, v in reg["instruments"].items()
+                 if v.get("prompt_sha") == prompt_sha and v.get("schema_sha") == schema_sha), None)
+    if name is None:
+        raise SystemExit(
+            f"\nUnregistered instrument (prompt_sha={prompt_sha}, schema_sha={schema_sha}).\n"
+            f"A prompt or the schema changed. Register it in {os.path.basename(registry)} "
+            f"under a NEW name and write to a NEW --out; never append it to an "
+            f"existing file.")
+    if os.path.exists(out):
+        legacy = reg.get("legacy_files", {}).get(os.path.basename(out))
+        seen = set()
+        with open(out, encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                seen.add(r.get("instrument") or (legacy if "prompt_sha" not in r else
+                                                  f"unregistered:{r['prompt_sha']}/{r.get('schema_sha')}"))
+        other = seen - {name}
+        if other:
+            raise SystemExit(
+                f"\n{out} holds {sorted(map(str, other))}; this run is {name}.\n"
+                f"One file, one instrument -- write to a different --out.")
+    print(f"instrument: {name} (prompt {prompt_sha}, schema {schema_sha})", flush=True)
+    return name
+
+
 def _load_by_day(corpus, since, until=""):
     """Days in [since, until]. `until` is inclusive and may be a month prefix
     ('2025-10'), which is what makes a single-month pilot expressible — using
@@ -174,13 +215,25 @@ def run(out="hansard_scores.jsonl",
         backend=extract.DEFAULT_BACKEND,
         dry_run=False,
         limit_days=0,
+        # A prompt folder other than prompts/. Used to reproduce a FROZEN
+        # instrument: the main pass's 2026-09-24 prompts live in
+        # prompts_main_v3_0924/ (copied from commit f701d8f).
+        prompts_dir="",
+        # Precomputed speaker blocks (JSONL of {speaker, date, text}) to window
+        # INSTEAD of running hansard_prep over the corpus. Used for the speech
+        # openings prep_day dropped (recover_openings.py). Their window ids get
+        # `window_prefix` ("2025-03-04#r0") so they can never collide with, or
+        # be mistaken for, a corpus window.
+        blocks_file="",
+        window_prefix="",
         # Must scale with window_tokens. A 3k-token window returns in ~150s; a
         # 14k one does not fit in claude_cli's 300s default, and every call
         # then times out silently. See extract.extract_all_attributes.
         timeout=900,
         # rough public list rates ($/Mtok) for the estimate only — verify current.
         in_rate=15.0, out_rate=75.0, cache_read_rate=1.5):
-    prompts_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompts")
+    here = os.path.dirname(os.path.abspath(__file__))
+    prompts_dir = os.path.join(here, prompts_dir) if prompts_dir else os.path.join(here, "prompts")
     # The attribute set comes from the registry, not from listing prompts/ — a
     # denylist over filenames silently broke whenever a prompt was added.
     # Windows produce the four text-only attributes (scored) plus veracity and
@@ -192,8 +245,21 @@ def run(out="hansard_scores.jsonl",
     valid = set(attrs)
     system = extract.build_combined_system(attrs, prompts_dir)
     sys_tok = len(system) // 4
+    # Stamped on every row, so a file can never again silently hold two
+    # instruments (it did: see ../TODOs, "PROMPTS v2.0").
+    prompt_sha = hashlib.sha256(system.encode()).hexdigest()[:16]
+    schema_sha = extract.schema_sha(attrs)
 
-    by_day = _load_by_day(corpus, since, until)
+    if blocks_file:
+        blocks_by_day = collections.defaultdict(list)
+        for line in open(blocks_file, encoding="utf-8"):
+            if line.strip():
+                blk = json.loads(line)
+                if blk["date"] >= since and (not until or blk["date"][:len(until)] <= until):
+                    blocks_by_day[blk["date"]].append(blk)
+        by_day = dict(sorted(blocks_by_day.items()))
+    else:
+        by_day = _load_by_day(corpus, since, until)
     days = list(by_day)
     if limit_days:
         days = days[:limit_days]
@@ -201,9 +267,9 @@ def run(out="hansard_scores.jsonl",
     # Build all windows first (cheap) so we can report/resume.
     plan = []  # (window_id, date, text, in_tok)
     for date in days:
-        blocks = hansard_prep.prep_day(by_day[date])
+        blocks = by_day[date] if blocks_file else hansard_prep.prep_day(by_day[date])
         for i, text in enumerate(_windows(blocks, window_tokens)):
-            wid = f"{date}#{i}"
+            wid = f"{date}#{window_prefix}{i}"
             plan.append((wid, date, text, len(text) // 4))
 
     n_win = len(plan)
@@ -237,6 +303,7 @@ def run(out="hansard_scores.jsonl",
         return
 
     client = extract._client() if backend == "anthropic" else None
+    instrument = check_instrument(out, prompt_sha, schema_sha)
     done = _saved_ids(out, window_tokens)
     if done:
         print(f"resuming: {len(done)} windows already in {out}")
@@ -293,6 +360,8 @@ def run(out="hansard_scores.jsonl",
                    # The slicing this record came from. Read on resume to stop
                    # two window sizes being mixed into one file.
                    "window_tokens": window_tokens,
+                   "instrument": instrument,
+                   "prompt_sha": prompt_sha, "schema_sha": schema_sha,
                    "examples_by_attribute":
                        {a: [e.model_dump() for e in exs] for a, exs in by_attr.items()}}
             fh.write(json.dumps(rec) + "\n")

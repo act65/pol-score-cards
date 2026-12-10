@@ -272,6 +272,35 @@ class MultiResult(BaseModel):
     examples: List[_MultiExample]
 
 
+# Fields added for the solo Acuity (2026-09-26) and Calibration (2026-10-10)
+# passes. Their descriptions say "REQUIRED for acuity/calibration", and the
+# model reads them, so offering them on a call that scores neither changes the
+# instrument. The main six-attribute pass ran its first 5,548 windows (commit
+# f701d8f) without them; `schema_for` drops them when neither owner is in the
+# call, which reproduces that schema byte for byte
+# (tests/test_schema_for.py). Calls that include acuity or calibration keep the
+# full schema, which is what their own full-term runs used.
+_SOLO_FIELDS = {"responding_to": "acuity", "claim_class": "calibration",
+                "confidence_markers": "calibration"}
+
+
+def schema_for(attrs) -> dict:
+    """The JSON schema to offer for a call scoring `attrs`."""
+    schema = MultiResult.model_json_schema()
+    if set(attrs) & set(_SOLO_FIELDS.values()):
+        return schema
+    props = schema["$defs"]["_AttrScore"]["properties"]
+    for field in _SOLO_FIELDS:
+        props.pop(field, None)
+    return schema
+
+
+def schema_sha(attrs) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps(schema_for(attrs), sort_keys=True)
+                          .encode()).hexdigest()[:16]
+
+
 def build_combined_system(attrs: List[str], prompts_dir: Optional[str] = None) -> str:
     """One system prompt covering every attribute's rubric.
 
@@ -601,7 +630,7 @@ def extract_all_attributes(
         # Schema-enforced structured output via `claude -p --json-schema` — the
         # subscription-path equivalent of the API's messages.parse.
         result = claude_cli.call_structured(
-            system, article_text, MultiResult.model_json_schema(),
+            system, article_text, schema_for(valid_attrs),
             model=model, instruction=_COMBINED_STRUCT_INSTRUCTION,
             timeout=timeout, label="windows")
         rows = (result or {}).get("examples", []) or []
