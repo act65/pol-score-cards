@@ -62,8 +62,9 @@ StartLimitIntervalSec=0
 Type=simple
 WorkingDirectory=/home/act65/Documents/repos/pol-score-cards/attribute-extraction
 Environment=PYTHONUNBUFFERED=1
+Environment=XDG_RUNTIME_DIR=/run/user/1000
 Environment=PATH=/home/act65/.local/bin:/home/act65/miniconda3/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/home/act65/miniconda3/bin/python tonight.py burst --until "2026-12-11 09:00" --stages windows
+ExecStart=/bin/sh run_after_rescore.sh 4 windows,recover_main,recover_calibration
 Restart=on-failure
 RestartSec=300
 # Exit 1 means this invocation is malformed -- a deadline already in the past
@@ -150,3 +151,11 @@ WantedBy=default.target
 # --- 2026-12-10: night 5, 22:00 -> 09:00, main pass only ---------------------
 # Night 4 finished calibration (7,117/7,117). Left: main 513 windows (~10.5h).
 # Started at 22:00 by a one-shot transient timer (systemd-run --on-calendar).
+# --- 2026-12-10 22:xx: a1+a2, night 1 of ~7, to 09:00 (user: go/no-go per night) ---
+# a2: re-run the 1,569 term-extension windows as main-v3.0 (frozen 2026-09-24
+#     prompts; the v3.1 rows are kept in hansard_scores_v3_ext_prompt0927.jsonl).
+# a1: the 1,517 recovered-opening windows, main (main-v3.0) + calibration-v1.
+# ~4,600 calls, ~$1,950, ~75h. Waits for the blind re-score (nz-rescore-eval)
+# so no more than 2 CLI sessions run at once.
+# 21:55: capped to 4h from whenever it starts (user near 80% of the weekly
+# allowance, which resets Saturday morning). See run_after_rescore.sh.
