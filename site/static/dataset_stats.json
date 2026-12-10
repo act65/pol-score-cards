@@ -3,10 +3,10 @@
     "politicians": 132,
     "attributes": 6,
     "statements": 147760,
-    "windows_scored": 5548,
+    "windows_scored": 7117,
     "date_range": [
       "2023-12-05",
-      "2026-05-28"
+      "2026-09-23"
     ]
   },
   "per_source": [
@@ -1251,7 +1251,7 @@
     {
       "label": "Attribute scores + evidence (JSONL)",
       "url": "https://huggingface.co/datasets/act65/nz-pol-scorecards/resolve/main/site/examples.jsonl?download=true",
-      "note": "147,760 scored, sourced statements \u00b7 92 MB"
+      "note": "147,760 scored, sourced statements \u00b7 125 MB"
     },
     {
       "label": "Per-MP scores (JSONL)",

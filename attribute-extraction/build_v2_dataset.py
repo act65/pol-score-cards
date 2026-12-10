@@ -572,7 +572,10 @@ def run(scores="hansard_scores_full.jsonl", out="site_data_v2",
     manifest = {
         "dataset": "nz-pol-scorecards-v2",
         "source": " + ".join(sources),
-        "windows_scored": len(hansard_rows) + len(presser_rows) + len(release_rows),
+        # DISTINCT windows: the main, Acuity and Calibration passes each hold a
+        # row per window, so counting rows reported 3x the windows on /data.
+        "windows_scored": len({r.get("window_id") for r in hansard_rows})
+                          + len(presser_rows) + len(release_rows),
         "examples_by_source": dict(src_counts),
         "date_range": [min(dates), max(dates)] if dates else None,
         "politicians": len(mp_ids),

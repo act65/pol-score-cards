@@ -1,39 +1,39 @@
 {
   "dataset": "nz-pol-scorecards-v2",
   "source": "Hansard 54th Parliament v3.0",
-  "windows_scored": 5548,
+  "windows_scored": 7117,
   "examples_by_source": {
-    "Hansard": 82569
+    "Hansard": 147760
   },
   "date_range": [
     "2023-12-05",
-    "2026-05-28"
+    "2026-09-23"
   ],
-  "politicians": 133,
+  "politicians": 132,
   "attributes": [
-    "Veracity",
-    "Divination",
     "Focus",
     "Civility",
     "Rigor",
-    "Specificity"
+    "Specificity",
+    "Acuity",
+    "Calibration"
   ],
-  "examples": 82569,
+  "examples": 147760,
   "scoring": "all sources blended into one score per (politician, attribute); each quote tagged with its source",
   "bias_mitigation": "empirical-Bayes shrinkage per attribute; n + 95% CI + confidence surfaced",
-  "unresolved_speakers": 0,
+  "unresolved_speakers": 1,
   "files": {
     "politicians.jsonl": {
-      "sha256_16": "0a4e506835a4f2f0"
+      "sha256_16": "e6214892876e6134"
     },
     "attributes.jsonl": {
-      "sha256_16": "90bf6a8c394e107f"
+      "sha256_16": "866d869387ca2e76"
     },
     "scores.jsonl": {
-      "sha256_16": "34260660c0ce8944"
+      "sha256_16": "83bf089881e30d4e"
     },
     "examples.jsonl": {
-      "sha256_16": "06793b95088cadfa"
+      "sha256_16": "ea210e20c52de7b9"
     }
   }
 }
